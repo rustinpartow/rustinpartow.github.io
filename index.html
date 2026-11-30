@@ -1,140 +1,183 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- HTML+CSS based on Skeleton: http://getskeleton.com/ -->
-
-  <!-- Basic Page Needs
-  –––––––––––––––––––––––––––––––––––––––––––––––––– -->
   <meta charset="utf-8">
   <title>Rustin Partow</title>
-  <meta name="description" content="Rustin Partow's personal webpage">
+  <meta name="description" content="Rustin Partow — Founder at Qrunch, PhD Economist, and Machine Learning Engineer.">
   <meta name="author" content="Rustin Partow">
-
-  <!-- Mobile Specific Metas
-  –––––––––––––––––––––––––––––––––––––––––––––––––– -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
-
-  <!-- FONT
-  –––––––––––––––––––––––––––––––––––––––––––––––––– -->
-    <link href="https://fonts.googleapis.com/css?family=Roboto:400,300,600" rel="stylesheet" type="text/css">
-
-  <!-- CSS
-  –––––––––––––––––––––––––––––––––––––––––––––––––– -->
-  <link rel="stylesheet" href="css/normalize.css">
-  <link rel="stylesheet" href="css/skeleton.css">
-
-  <!-- Favicon
-  ––––––––––––––––––––––––––––––––––––––––––––––––––
-  <link rel="icon" type="image/png" href="/images/favicon.png"> -->
-
-   <style>
-	.hidelink { color: #222; text-decoration: none; }
-
-   </style>
-
-<style="background-color:DodgerBlue"  >
-
-
-<!-- Global site tag (gtag.js) - Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=UA-119312127-2"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'UA-119312127-2');
-</script>
-
-<!-- Google SEO verification below-->
-<meta name="google-site-verification" content="NKFqkJTuAKriX8oMMu_CvcVto4hmgRt7MVq4IRg9Kfw" />
+  <meta name="google-site-verification" content="NKFqkJTuAKriX8oMMu_CvcVto4hmgRt7MVq4IRg9Kfw" />
+  <style>
+    :root {
+      --bg: #fafaf8;
+      --ink: #141413;
+      --muted: #5c5c58;
+      --dim: #8a8a84;
+      --line: #e4e4de;
+      --sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Helvetica, Arial, sans-serif;
+      --serif: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --max: 760px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 15.5px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a {
+      color: inherit;
+      text-decoration: underline;
+      text-decoration-color: #c8c8c0;
+      text-underline-offset: 3px;
+    }
+    a:hover { text-decoration-color: var(--ink); }
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 48px 24px 64px; }
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 200px;
+      gap: 32px;
+      align-items: start;
+      padding-bottom: 36px;
+      border-bottom: 1px solid var(--line);
+    }
+    h1 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: 36px;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin: 0 0 6px;
+    }
+    .subtitle {
+      font-size: 16px;
+      color: var(--muted);
+      margin: 0 0 18px;
+    }
+    .links {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+    .photo {
+      width: 100%;
+      display: block;
+      border: 1px solid var(--line);
+    }
+    section {
+      padding: 32px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    section:last-of-type { border-bottom: none; }
+    h2 {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--muted);
+      margin: 0 0 16px;
+    }
+    h3 {
+      font-size: 17px;
+      font-weight: 600;
+      margin: 20px 0 8px;
+    }
+    h3:first-of-type { margin-top: 0; }
+    p { margin: 0 0 14px; }
+    p:last-child { margin-bottom: 0; }
+    .tl { list-style: none; padding: 0; margin: 0; }
+    .tl li {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 14.5px;
+    }
+    .tl li:last-child { border-bottom: none; }
+    .yr { font-family: var(--mono); font-size: 12px; color: var(--dim); flex-shrink: 0; }
+    @media (max-width: 680px) {
+      .hero { grid-template-columns: 1fr; }
+      .photo { max-width: 220px; }
+      .tl li { flex-direction: column; gap: 2px; }
+    }
+  </style>
 </head>
 <body>
-
-  <!-- Primary Page Layout
-  –––––––––––––––––––––––––––––––––––––––––––––––––– -->
-  <div class="container">
-
-    <div class="row" style="margin-top: 5%">
-      <div class="seven columns">
-				<h3>  <font color="#0064BE"> <strong> rustin partow </strong>  </font></h3>
-        <h5>   Staff Machine Learning Engineer & Economist @ Instacart
-        </h5>
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <h1>Rustin Partow</h1>
+        <p class="subtitle">Founder @ <a href="https://qrunch.app">Qrunch</a> &middot; Ph.D. Economist &amp; Machine Learning Engineer</p>
+        <div class="links">
+          <a href="mailto:rustin@qrunch.app">rustin@qrunch.app</a> &middot;
+          <a href="https://qrunch.app">qrunch.app</a> &middot;
+          <a href="https://github.com/rustinpartow">github.com/rustinpartow</a> &middot;
+          <a href="files/tech_cv.pdf">CV [PDF]</a>
+        </div>
         <p>
-          <b>Contact me at</b>:  <a class="hidelink" href="mailto:rustinpartow@gmail.com">  <i> rustinpartow at gmail.com </i> </a>
-          <br> <a class="hidelink" href="files/tech_cv.pdf"> <b>Current CV</b> <i>[PDF]</i> </a>
-		 <p>
-		        I'm a PhD economist and Machine Learning Engineer on the Economics team at Instacart. I believe in the potency of decentralized marketplaces
-            and I'm intellectually fascinated by marketplace-oriented business problems.
+          I build systems that learn what people want by asking better questions, and autonomous multi-agent
+          engineering organizations that ship software at founder speed. My background is in matching, market design,
+          and structural machine learning under private information. At Mercor, I worked across AI-powered talent
+          matching, marketplace economics, and product engineering, helping establish a marketplace-focused team
+          spanning pricing, incentives, experimentation, and measurement science.
         </p>
       </div>
-      <div class="five columns">
-        <img src="images/formal1.jpg"  alt="Rustin Partow" width="100%" height = "100%">
+      <div>
+        <img class="photo" src="images/formal1.jpg" alt="Rustin Partow">
       </div>
     </div>
 
+    <section>
+      <h2>Experience &amp; Education</h2>
+      <ul class="tl">
+        <li><span><strong>Founder</strong>, <a href="https://qrunch.app">Qrunch</a></span><span class="yr">Current</span></li>
+        <li><span><strong>Machine Learning Engineer</strong>, Mercor</span><span class="yr">Jan&ndash;Oct 2026</span></li>
+        <li><span><strong>Staff Economist &amp; Machine Learning Engineer</strong>, Instacart</span><span class="yr">2021&ndash;</span></li>
+        <li><span><strong>Data Scientist / Economist</strong>, Uber</span><span class="yr">2020&ndash;2021</span></li>
+        <li><span><strong>Ph.D. Economics</strong>, University of California, Los Angeles</span><span class="yr">2020</span></li>
+        <li><span><strong>M.A. Economics</strong>, University of Texas at Austin</span><span class="yr">2013</span></li>
+        <li><span><strong>Economic Consultant</strong>, Bates White LLC</span><span class="yr">2011&ndash;2013</span></li>
+        <li><span><strong>Dual B.S. Mathematics &amp; Economics</strong>, George Washington University</span><span class="yr">2011</span></li>
+      </ul>
+    </section>
 
-    <div class="row">
-      <div class="twelve columns" style="margin-top: 0%"  style = "margin-right: 350px";>
+    <section>
+      <h2>Working Papers</h2>
+      <h3><a href="files/JMP_rustinpartow.pdf">The Inverted Job Ladder in Skilled Professions</a> <span style="font-weight:400;color:var(--muted);font-size:13px;">[PDF]</span></h3>
+      <p>
+        How do workers initially match with firms, and how do these matches improve over time? A large job ladder
+        literature devoted to this question proposes a unanimous surplus-ranking of firms in which poached workers
+        move to better firms while displaced workers move to worse firms. Using a new historical dataset on lawyers,
+        I rank law firms based on where their lawyers went to school, finding that poached lawyers move to worse
+        firms while displaced lawyers move to better firms. Guided by these and several other stylized facts, I
+        propose an alternative theory to the standard job ladder approach. In my model, each worker&rsquo;s
+        surplus-maximizing firm assignment is a function of her talent. Incumbent firms privately learn how talented
+        their workers are, and thus only allow adversely selected worker types to be poached. In equilibrium, poached
+        workers move down in rank (to firms where they are more productive). Meanwhile, workers who are retained are
+        revealed over time to have been under-placed, so random displacement shocks move them up in rank (to firms
+        where they are more productive) by temporarily removing the adverse selection problem. By estimating the model,
+        I find that more than 20% of output is lost to misallocation induced by informational frictions.
+      </p>
 
-        <h5>  <strong> <font color="#0064BE">working papers</font>   </strong>  </h5>
-
-				<h6> <a class="hidelink" href="files/JMP_rustinpartow.pdf"><strong>The Inverted Job Ladder in Skilled Professions </strong> <i>[PDF]</i></a> </h6>
-					<p align="justify">
-			 			How do workers initially match with firms, and how do these matches improve over time? A large job ladder literature devoted to this question proposes a unanimous surplus-ranking of firms in which poached workers move to better firms while displaced workers move to worse firms. Using a new historical dataset on lawyers, I rank law firms based on where their lawyers went to school, finding that poached lawyers move to worse firms while displaced lawyers move to better firms. Guided by these and several other stylized facts, I propose an alternative theory to the standard job ladder approach. In my model, each worker's surplus-maximizing firm assignment is a function of her talent. Incumbent firms privately learn how talented their workers are, and thus only allow adversely selected worker types to be poached. In equilibrium, poached workers move down in rank (to firms where they are more productive). Meanwhile, workers who are retained are revealed over time to have been under-placed, so random displacement shocks move them up in rank (to firms where they are more productive) by temporarily removing the adverse selection problem. The model is well-suited for quantifying the value of labor market institutions that publicly certify talent. By estimating the model, I find that more than 20% of output is lost to misallocation induced by informational frictions. Pre-job market screening devices can substantially raise average earnings, creating a rationale to regulate the timing of job recruitment to prevent it from disrupting informative competition in academics.
-
-				<h6> <a class="hidelink" href="files/CollusiveCapacity_rustinpartow.pdf"><strong> Collusive Capacity, </strong> <i>[PDF]</i></a> with <a class="hidelink" href="https://sites.google.com/a/g.ucla.edu/daehyunkim/"> Daehyun Kim </a> </h6>
-		    <p align="justify">
-It is widely believed that cartels with too many members are destined to fail. The
-standard argument is that as the number of cartel members increases, shares of collusive profit diminish relative to deviation profits.
-We show that this argument is built on unreasonable assumptions about plant capacity. We add plant capacity choices
-to an otherwise standard dynamic oligopoly game. We consider the unsophisticated
-and easily enforced strategy in which each firm simply chooses plant capacity equal
-to static Nash output. Our main result is that as the number of firms goes to infinity,
-the critical discount factor required to sustain collusion on the monopoly price converges to less than 0.63.
-Thus, collusion is (quite) robust to the number of firms. This result applies to a broad
-class of demand functions and to both Cournot and Bertrand competition.
-
-        </ul>
-
-
-      </div>
-    </div>
+      <h3><a href="files/CollusiveCapacity_rustinpartow.pdf">Collusive Capacity</a> <span style="font-weight:400;color:var(--muted);font-size:13px;">[PDF]</span> <span style="font-weight:400;color:var(--muted);font-size:14px;">with <a href="https://sites.google.com/a/g.ucla.edu/daehyunkim/">Daehyun Kim</a></span></h3>
+      <p>
+        It is widely believed that cartels with too many members are destined to fail. The standard argument is that
+        as the number of cartel members increases, shares of collusive profit diminish relative to deviation profits.
+        We show that this argument is built on unreasonable assumptions about plant capacity. We add plant capacity
+        choices to an otherwise standard dynamic oligopoly game. We consider the unsophisticated and easily enforced
+        strategy in which each firm simply chooses plant capacity equal to static Nash output. Our main result is
+        that as the number of firms goes to infinity, the critical discount factor required to sustain collusion on
+        the monopoly price converges to less than 0.63. Thus, collusion is (quite) robust to the number of firms.
+        This result applies to a broad class of demand functions and to both Cournot and Bertrand competition.
+      </p>
+    </section>
   </div>
-
-<!-- <script>
-  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-  })(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
-
-  ga('create', 'UA-85658821-1', 'auto');
-  ga('send', 'pageview');
-
-</script> -->
-<script type="text/javascript">
-var sc_project=11465463;
-var sc_invisible=1;
-var sc_security="4772d96d";
-var scJsHost = (("https:" == document.location.protocol) ?
-"https://secure." : "http://www.");
-document.write("<sc"+"ript type='text/javascript' src='" + scJsHost+
-"statcounter.com/counter/counter.js'></"+"script>");
-</script>
-<noscript><div class="statcounter"><a title="Web Analytics"
-href="http://statcounter.com/" target="_blank"><img class="statcounter"
-src="//c.statcounter.com/11465463/0/4772d96d/1/" alt="Web
-Analytics"></a></div></noscript>
-<!-- End Document
-  –––––––––––––––––––––––––––––––––––––––––––––––––– -->
 </body>
 </html>
-
-		 <!-- Partow (2019) predicts that introducing exogenous sources of public information about workers' talents into the labor market will increase average earnings as well as earnings inequality. To test this hypothesis, I use the phased rollout of Certified Public Accountant (CPA) exams across different states as a quasi-experimental increase in public information. I compare the within-state earnings distributions of accountants on the basis of whether or not their state had a CPA exam, as well as the informativeness of their state's exam (based on passage rates). -->
-
-
-	<!--The largest 100 law firms differ widely along many important margins: profitability, hours, prestige, work-life balance, promotion probabilities, exit options, amenities, pension benefits, pro-bono opportunities, and more. It is therefore puzzling that, for about half a century, these firms have typically offered the exact same wages to first-year associates. A popular explanation for this phenomenon is that, by appealing to industry norms rather than economic calculations when determining wages, firms can cultivate a greater sense of professionalism and dignity. However, this explanation seems inconsistent with episodic industry-wide increases in first-year pay, which clearly are economic. In this project, I use data on the top 100 law firms to evaluate two competing economic explanations for matching on first-year pay. The first explanation posits that firms are engaged in tacit collusion on wages, supported by the threat of a "salary war," resulting in below-competitive wages. The second explanation posits that firms are engaged in a game of incomplete information, where they use first-year wages in order to credibly signal their financial health to prospective employees, generating wages that are higher than the competitive full-information setting. -->
-
-
-
-<!-- Progressive income taxation creates a more equitable distribution of resources at the possible expense of distorting the incentives to work. However, progressive income taxation also penalizes the choice of careers with high state-dependent or intertemporal variability in earnings. This under-appreciated distortion is a simple consequence of Jensen's inequality: any tax schedule where after-tax earnings are concave in pre-tax earnings will penalize pre-tax income variability. In this project, I combine cross-country data on income taxation and longitudinal earnings in order to simulate after-tax earnings and quantify the occupations for which the income variability penalty has typically been largest. To check whether the income variability penalty actually distorts economic decisions, I perform a cross-country case study of farmers, who have occasionally received special "income-averaging" tax provisions designed to mitigate the income variability penalty. I test whether the introduction or repeal of these provisions was associated with greater or reduced preference for planting risky crops.  -->
