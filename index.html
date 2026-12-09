@@ -107,52 +107,372 @@
       .photo { max-width: 220px; }
       .tl li { flex-direction: column; gap: 2px; }
     }
+    .nav { font-family: var(--mono); font-size: 12px; color: var(--muted); padding: 14px 0; border-bottom: 1px solid var(--line); }
+    .nav a { margin-right: 14px; }
+    .role { margin: 0 0 22px; }
+    .role:last-child { margin-bottom: 0; }
+    .role-head { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; }
+    .role-head h3 { margin: 0 0 4px; }
+    ul.b { margin: 6px 0 0; padding-left: 18px; }
+    ul.b li { margin: 0 0 6px; }
+    .item { margin: 0 0 18px; }
+    .item:last-child { margin-bottom: 0; }
+    .item h3 { font-size: 15.5px; margin: 0 0 4px; }
+    .meta { font-family: var(--mono); font-size: 11.5px; color: var(--dim); margin: 0 0 4px; }
+    .tag { font-family: var(--mono); font-size: 11px; color: var(--dim); border: 1px solid var(--line); padding: 0 5px; margin-left: 6px; font-weight: 400; }
+    @media (max-width: 680px) { .role-head { flex-direction: column; gap: 0; } }
+    /* Motion: one easing, three durations; everything respects reduced motion */
+    :root { --ease: cubic-bezier(.2,.7,.2,1); --t1: 180ms; --t2: 420ms; --t3: 900ms; }
+    a { transition: text-decoration-color var(--t1) var(--ease), color var(--t1) var(--ease); }
+    .hero > div:first-child > * { opacity: 0; transform: translateY(10px); animation: rise var(--t2) var(--ease) forwards; }
+    .hero > div:first-child > *:nth-child(1) { animation-delay: 60ms; }
+    .hero > div:first-child > *:nth-child(2) { animation-delay: 140ms; }
+    .hero > div:first-child > *:nth-child(3) { animation-delay: 220ms; }
+    .hero > div:first-child > *:nth-child(4) { animation-delay: 300ms; }
+    .hero > div:first-child > *:nth-child(5) { animation-delay: 380ms; }
+    .photo-wrap { overflow: hidden; border: 1px solid var(--line); }
+    @media (max-width: 680px) { .photo-wrap { max-width: 220px; } .nav { overflow-x: auto; white-space: nowrap; } }
+    .photo-wrap .photo { border: 0; opacity: 0; transform: scale(1.06); filter: saturate(.6);
+      animation: develop var(--t3) var(--ease) 200ms forwards; }
+    @keyframes rise { to { opacity: 1; transform: none; } }
+    @keyframes develop { to { opacity: 1; transform: scale(1); filter: none; } }
+    .nav { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+    .nav a { text-decoration: none; position: relative; padding-bottom: 2px; color: var(--muted); }
+    .nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--ink);
+      transform: scaleX(0); transform-origin: left; transition: transform var(--t2) var(--ease); }
+    .nav a:hover, .nav a.on { color: var(--ink); }
+    .nav a:hover::after, .nav a.on::after { transform: scaleX(1); }
+    .reveal { opacity: 0; transform: translateY(14px); transition: opacity var(--t2) var(--ease), transform var(--t2) var(--ease); }
+    .reveal.in { opacity: 1; transform: none; }
+    .item, .role { transition: transform var(--t1) var(--ease); }
+    .item:hover, .role:hover { transform: translateX(3px); }
+    .upd { font: 12px ui-monospace, Menlo, monospace; color: var(--muted); font-weight: 400; margin-left: 6px; white-space: nowrap; }
+    .play { display: inline-block; font: 13px ui-monospace, Menlo, monospace; padding: 5px 11px; border: 1px solid var(--ink); text-decoration: none; color: var(--ink); transition: background var(--t1) var(--ease), color var(--t1) var(--ease); }
+    .play:hover { background: var(--ink); color: var(--bg); }
+    .item h3 a, .role h3 a { text-decoration-color: transparent; }
+    .item:hover h3 a, .role:hover h3 a { text-decoration-color: var(--ink); }
+    html { scroll-behavior: smooth; }
+    section h2 { scroll-margin-top: 56px; }
+    a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .hero > div:first-child > *, .photo-wrap .photo, .reveal { opacity: 1 !important; transform: none !important; filter: none !important; }
+      html { scroll-behavior: auto; }
+    }
+    .hero { display: block; }
+    .hero::after { content: ""; display: block; clear: both; }
+    .hero .fl { float: right; width: 190px; margin: 4px 0 14px 28px; }
+    @media (max-width: 680px) { .hero .fl { width: 128px; max-width: none; margin: 2px 0 10px 16px; } }
+    /* ---- Tabs (JS adds html.sift; without JS the page is one long scroll) ---- */
+    html.sift .nav { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 0; }
+    html.sift .nav a { margin: 0; padding: 7px 14px; font-size: 13px; color: var(--ink); border: 1px solid var(--line);
+      border-radius: 999px; background: var(--bg); cursor: pointer;
+      transition: background var(--t1) var(--ease), color var(--t1) var(--ease), border-color var(--t1) var(--ease); }
+    html.sift .nav a::after { display: none; }
+    html.sift .nav a:hover { border-color: var(--ink); }
+    html.sift .nav a.on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+    @media (max-width: 680px) { html.sift .nav { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+      html.sift .nav::-webkit-scrollbar { display: none; } }
+    html.sift .panes { min-height: calc(100vh - 70px); }
+    html.sift section { display: none; border-bottom: 0; }
+    html.sift section.cur { display: block; animation: paneIn 420ms var(--ease) both; }
+    html.sift section.cur > * { animation: rowIn 520ms var(--ease) both; animation-delay: calc(var(--i, 0) * 35ms); }
+    html.sift section.leaving { display: block; animation: paneOut 140ms ease-in both; }
+    @keyframes paneIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes rowIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    @keyframes paneOut { to { opacity: 0; } }
+    .pager { display: flex; justify-content: space-between; margin-top: 36px; padding-top: 14px; border-top: 1px solid var(--line);
+      font-family: var(--mono); font-size: 13px; }
+    .pager a { text-decoration: none; color: var(--ink); cursor: pointer; }
+    .pager a:hover { text-decoration: underline; }
+    @media (prefers-reduced-motion: reduce) { html.sift section.cur, html.sift section.cur > *, html.sift section.leaving { animation: none; } }
   </style>
 </head>
 <body>
   <div class="wrap">
     <div class="hero">
       <div>
+        <div class="photo-wrap fl"><img class="photo" src="images/portrait.jpg" alt="Rustin Partow"></div>
         <h1>Rustin Partow</h1>
-        <p class="subtitle">Researcher &middot; Ph.D. Economist &amp; Machine Learning Engineer</p>
+        <p class="subtitle">Founder &middot; Ph.D. Economist &amp; Machine Learning Engineer</p>
         <div class="links">
           <a href="mailto:rustin@qrunch.app">rustin@qrunch.app</a> &middot;
           <a href="https://qrunch.app">qrunch.app</a> &middot;
           <a href="https://github.com/rustinpartow">github.com/rustinpartow</a> &middot;
-          <a href="files/tech_cv.pdf">CV [PDF]</a>
+          <a href="https://www.linkedin.com/in/rustin-partow/">linkedin.com/in/rustin-partow</a> &middot;
+          <a href="files/rustin_partow_cv.pdf">CV [PDF]</a>
         </div>
         <p>
-          I love decentralized markets and systems because of how the information is spread out. Each person sees only a minimal slice of it, and I find that genuinely beautiful. Part of me hopes Hayek’s conjecture about the limits of information aggregation is true, and that even as AI makes computation dramatically cheaper, decentralization stays valuable, because it is more beautiful and more democratic.
+          Hayek wrote that the knowledge a society runs on exists only as &ldquo;the dispersed bits of incomplete and
+          frequently contradictory knowledge which all the separate individuals possess.&rdquo; I don&rsquo;t think that&rsquo;s
+          a flaw to engineer away. I believe in the inherent beauty of decentralized information and power structures,
+          and that in this beauty <em>must</em> lie an inexorable kind of efficiency.
         </p>
         <p>
           My background traces that thread end to end: from my UCLA Ph.D. on matching under private information, to
-          marketplace economics and ML at Uber and Instacart, to AI-powered talent matching at Mercor, and now
-          independently exploring user preference modeling to augment decentralized agentic commerce (including early
-          work on <a href="https://qrunch.app">Qrunch</a>).
+          marketplace economics and ML at Uber and Instacart, to AI-powered talent matching at Mercor, and now to
+          <a href="https://qrunch.app">Qrunch</a>.
         </p>
-      </div>
-      <div>
-        <img class="photo" src="images/rustin_portrait.jpg" alt="Rustin Partow">
+        <p>
+          Qrunch does two things. It pulls the understanding of what you want out of each megacorp&rsquo;s private
+          model and into a profile you own, which any competitor can plug into. And it gives agents enough fidelity to
+          your taste to act for you. Both spread power back out: one by leveling the field between firms, the other by
+          making firms less necessary.
+        </p>
       </div>
     </div>
 
+    <nav class="nav" aria-label="Sections">
+      <a href="#now">Now</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#patents">Patents</a><a href="#writing">Writing</a><a href="#projects">Projects</a><a href="#research">Research</a>
+    </nav>
+
+    <div class="panes">
     <section>
-      <h2>Experience &amp; Education</h2>
+      <h2 id="now">What I&rsquo;m working on</h2>
+      <p>
+        I&rsquo;m working on recovering individual utility functions through conversational AI, and applying that
+        research to personalization and agentic decision-making. The core question is statistical: how much of one
+        person&rsquo;s utility function can you recover from a short, adaptively chosen sequence of questions?
+        Click and purchase logs say surprisingly little about what someone wants, while a well-chosen question can
+        say a lot. I treat question selection as an adaptive experimental design problem, with econometric choice
+        models underneath and a question policy tuned against how good the resulting recommendations are.
+      </p>
+      <p>
+        The prototype is <a href="https://qrunch.app">Qrunch</a>, which starts with movies. The goal is a preference
+        profile that people own, that any company can connect to, and that their own agents can act on.
+      </p>
+    </section>
+
+    <section>
+      <h2 id="about">About me</h2>
+      <p>
+        I grew up in New Mexico, and I&rsquo;m Iranian American. I was a high school debater, and I have high-functioning
+        ADHD, which mostly shows up as a restless need to know how things work and why. I identify as an ambivert,
+        though some would say I&rsquo;m extremely curious about other people, and I can connect with just about anybody.
+      </p>
+      <p>
+        I live in Brisbane, just south of San Francisco, with my girlfriend Liz and our dog Luna, and I&rsquo;ve just
+        started going to the city council meetings in our town of about 4,000 people. I bike around San Francisco, and
+        once a week I jam with friends at Secret Studios: mostly guitar, with some drums, bass and electronic music. I
+        love math rock, and I use agents to build benchmarks that measure how well AI handles music. I care a lot about
+        my family and friends. I have strong opinions about the basics: not just whether water is clean, but how it
+        tastes, and how the air smells. My favorite city is probably Rio de Janeiro.
+      </p>
+      <p>
+        The thread through my work is that I love a market that works: free, transparent and liquid. Trying to buy a
+        house showed me the opposite. The market was so slow and opaque that it wore me down, and that is a big part of
+        why I build tools that help people say what they want and find it.
+      </p>
+    </section>
+
+    <section>
+      <h2 id="experience">Experience</h2>
+
+      <div class="role">
+        <div class="role-head"><h3>Founder &amp; Engineer &middot; <a href="https://qrunch.app">Qrunch</a></h3><span class="yr">Oct 2026&ndash;now</span></div>
+        <p>Solo founder and engineer. Qrunch turns my research on preference elicitation into a product: a short,
+          adaptive conversation that learns what a person wants, for AI apps and agents to use (see above).</p>
+      </div>
+
+      <div class="role">
+        <div class="role-head"><h3>Machine Learning Engineer &middot; Mercor</h3><span class="yr">Jan&ndash;Oct 2026</span></div>
+        <p>AI-powered talent matching, with an inside view of the AI training-data business.</p>
+      </div>
+
+      <div class="role">
+        <div class="role-head"><h3>Staff Economist &amp; Machine Learning Engineer (L7) &middot; Instacart</h3><span class="yr">2021&ndash;2025</span></div>
+        <p>
+          Worked on a team of Ph.D. economists within Algorithms, as both scientist and engineer. Promoted twice and
+          filed 10 patents. Projects spanned pricing, logistics, marketing optimization and personalization.
+        </p>
+        <ul class="b">
+          <li><strong>Bandit experimentation.</strong> Founded a contextual-bandit platform that cut development time by
+            80%, with tools for meta-learner training and policy evaluation. Tech-led bandit algorithms for personalized
+            subscription offers, algorithmic bidding on search ads, and order-quality interventions in logistics.</li>
+          <li><strong>Measurement science.</strong> Tech-led surrogate-index models of long-run customer value, used to
+            measure the return on nearly $1B a year of growth spending. Explained the gap between economic and
+            accounting costs in the P&amp;L to senior leadership and built better internal profit metrics.</li>
+          <li><strong>Structural modeling in logistics.</strong> Designed and built changes to routing and matching
+            algorithms based on models of shopper preferences and marketplace spillovers that had not been modeled
+            before.</li>
+        </ul>
+      </div>
+
+      <div class="role">
+        <div class="role-head"><h3>Data Scientist II &middot; Uber</h3><span class="yr">2020&ndash;2021</span></div>
+        <p>Driver Growth team, during the driver shortage caused by COVID-19.</p>
+        <ul class="b">
+          <li>Helped launch new background-check trigger logic that saved over $100M a year.</li>
+          <li>Estimated the market-thickening benefit of merging the driver and courier onboarding funnels, presented it
+            to leadership, and launched an experiment that validated the estimate.</li>
+          <li>Built a driver-supply forecast and decomposition tool used in weekly global operations meetings to explain
+            regional week-over-week swings (holidays, COVID-19, trends).</li>
+        </ul>
+      </div>
+
+      <div class="role">
+        <div class="role-head"><h3>Economic Consultant &middot; Bates White</h3><span class="yr">2011&ndash;2013</span></div>
+      </div>
+
+      <h3 style="margin-top:26px">Education</h3>
       <ul class="tl">
-        <li><span><strong>Independent Research &amp; Exploration</strong> (<a href="https://qrunch.app">Qrunch</a>)</span><span class="yr">Current</span></li>
-        <li><span><strong>Machine Learning Engineer</strong>, Mercor</span><span class="yr">Jan&ndash;Oct 2026</span></li>
-        <li><span><strong>Staff Economist &amp; Machine Learning Engineer</strong>, Instacart</span><span class="yr">2021&ndash;</span></li>
-        <li><span><strong>Data Scientist / Economist</strong>, Uber</span><span class="yr">2020&ndash;2021</span></li>
         <li><span><strong>Ph.D. Economics</strong>, University of California, Los Angeles</span><span class="yr">2020</span></li>
         <li><span><strong>M.A. Economics</strong>, University of Texas at Austin</span><span class="yr">2013</span></li>
-        <li><span><strong>Economic Consultant</strong>, Bates White LLC</span><span class="yr">2011&ndash;2013</span></li>
         <li><span><strong>Dual B.S. Mathematics &amp; Economics</strong>, George Washington University</span><span class="yr">2011</span></li>
       </ul>
     </section>
 
     <section>
-      <h2>Working Papers</h2>
-      <h3><a href="files/JMP_rustinpartow.pdf">The Inverted Job Ladder in Skilled Professions</a> <span style="font-weight:400;color:var(--muted);font-size:13px;">[PDF]</span></h3>
+      <h2 id="patents">Patents</h2>
+      <p>Ten patent families from my work at Instacart (assignee Maplebear Inc.), mostly on causal machine learning, contextual bandits and experimentation. Four are granted; the other six are pending.</p>
+      <div class="item">
+        <h3><a href="https://patents.google.com/patent/US12646015B2/en">Propensity perturbation for modeled treatment selection</a></h3>
+        <p class="meta">US12646015B2 &middot; Granted 2026</p>
+        <p>A treatment-selection policy that tunes itself from logged outcomes: it perturbs a treatment parameter, computes what would have happened under the adjusted assignment probabilities, and keeps the change when the counterfactual result improves.</p>
+      </div>
+      <div class="item">
+        <h3><a href="https://patents.google.com/patent/US12572871B2/en">Heterogeneous treatment prediction model for generating user embeddings</a></h3>
+        <p class="meta">US12572871B2 &middot; Granted 2026</p>
+        <p>Learns a vector for each user that captures how their response differs across treatments, trained on past experiments with counterfactual estimates for the treatments a user never received.</p>
+      </div>
+      <div class="item">
+        <h3><a href="https://patents.google.com/patent/US12762598B2/en">Training data generation by bucketing users based on output of a contextual bandit model</a></h3>
+        <p class="meta">US12762598B2 &middot; Granted 2026</p>
+        <p>Groups users by the probabilities a contextual bandit assigns to each piece of content, and uses those groups to train a ranking model that scores content for the current session.</p>
+      </div>
+      <div class="item">
+        <h3><a href="https://patents.google.com/patent/US12307338B2/en">Counterfactual policy evaluation of model performance</a></h3>
+        <p class="meta">US12307338B2 &middot; Granted 2025</p>
+        <p>Compares content-selection frameworks offline by repeatedly clustering test examples, scoring each framework within each cluster, and iterating until the measured improvement stabilizes, so a framework&rsquo;s gains can be judged segment by segment before launch.</p>
+      </div>
+      <div class="item">
+        <h3><a href="https://patents.google.com/patent/US20250173766A1/en">Text-based embeddings of treatments for warm-starting uplift models</a></h3>
+        <p class="meta">US20250173766A1 &middot; Pending (published 2025)</p>
+        <p>Embeds text descriptions of past incentives with a language model, so a brand-new incentive can borrow the measured performance of similar past ones and an uplift model can start with useful estimates instead of none.</p>
+      </div>
+      <div class="item">
+        <h3><a href="https://patents.google.com/patent/US20250278752A1/en">Using large language models to generate user behavior surrogates</a></h3>
+        <p class="meta">US20250278752A1 &middot; Pending (published 2025)</p>
+        <p>Has an LLM role-play simulated users responding to a treatment, turns the responses into a surrogate metric, and checks how well that surrogate tracks the true long-term outcome.</p>
+      </div>
+      <div class="item">
+        <h3><a href="https://patents.google.com/patent/US20250265478A1/en">Episodic off-policy evaluation of joint actions for a machine-learned policy</a></h3>
+        <p class="meta">US20250265478A1 &middot; Pending (published 2025)</p>
+        <p>Estimates how a new policy would have performed from data logged under an old one, when actions for a user are chosen jointly across several episodes, using inverse-propensity weights.</p>
+      </div>
+      <div class="item">
+        <h3><a href="https://patents.google.com/patent/US20240220805A1/en">Generating training data for bundle scoring machine-learning model based on content selection models</a></h3>
+        <p class="meta">US20240220805A1 &middot; Pending (published 2024)</p>
+        <p>Scores bundles of content from item-level scores and picks one at random in proportion to its score; the randomization produces clean training data for the bundle-scoring model.</p>
+      </div>
+      <div class="item">
+        <h3><a href="https://patents.google.com/patent/US20250328944A1/en">Shared caching system for unified experimentation using machine-learned models</a></h3>
+        <p class="meta">US20250328944A1 &middot; Pending (published 2025)</p>
+        <p>A shared cache of the actions already assigned to each user across experiments, so many model-driven experiments running at once stay consistent with each other.</p>
+      </div>
+      <div class="item">
+        <h3><a href="https://patents.google.com/patent/US20260024114A1/en">Predicting user behavior from an initial conversion event</a></h3>
+        <p class="meta">US20260024114A1 &middot; Pending (published 2026)</p>
+        <p>Values a marketing impression by predicting what a user does after their first conversion: a baseline curve from experimental data for similar users, adjusted by a model for the individual.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2 id="writing">Writing</h2>
+      <div class="item">
+        <h3><a href="https://tech.instacart.com/instacarts-economics-team-using-surrogate-indices-to-estimate-long-run-heterogeneous-treatment-0bf7bc96c6e6">Using Surrogate Indices to Estimate Long-Run Heterogeneous Treatment Effects of Membership Incentives</a></h3>
+        <p class="meta">Instacart Tech Blog &middot; Aug 2024 &middot; with Levi Boxell, Changyao Chen and Mack Sweeney</p>
+        <p>How we estimated the long-term value of Instacart+ free trials and discounts, user by user, from short-term signals, and used those estimates to decide who gets which offer.</p>
+      </div>
+      <div class="item">
+        <h3><a href="https://tech.instacart.com/bandits-for-marketing-optimization-f5a63b9bfaa7">Bandits for Marketing Optimization</a></h3>
+        <p class="meta">Instacart Tech Blog &middot; Jun 2024 &middot; with Toban Wiebe, Fang Guo and Tilman Drerup</p>
+        <p>A framework for allocating paid-marketing budgets: estimate a performance curve for each campaign, re-estimate it as data comes in, and use a Bayesian bandit to balance trying new settings against using what works.</p>
+      </div>
+      <div class="item">
+        <h3><a href="https://rustinpartow.substack.com/p/the-lost-art-of-mid-level-management">The lost art of mid-level management</a></h3>
+        <p class="meta">Substack &middot; Oct 2026</p>
+        <p>Where my agent-based workflow got stuck in the first weeks of running a one-person startup. More at <a href="https://rustinpartow.substack.com">rustinpartow.substack.com</a>.</p>
+      </div>
+
+    </section>
+
+    <section>
+      <h2 id="projects">Projects</h2>
+
+      <div class="item">
+        <h3><a href="https://qrunch.app">Qrunch</a> <span class="upd">updated Dec 2026</span></h3>
+        <p>Adaptive preference elicitation: a short, adaptively chosen conversation that learns what someone wants
+          in one session, starting with movies. See &ldquo;What I&rsquo;m working on&rdquo; above.</p>
+      </div>
+
+      <div class="item">
+        <h3><a href="https://github.com/rustinpartow/secret_game">Secret Game</a> <span class="tag">open source</span> <span class="upd">updated Dec 2026</span></h3>
+        <p>A live-action, mobile-first social game for big groups in real places, like a park. Each player secretly
+          hunts one other player; eliminations need confirmation from both sides over a real-time WebSocket backend,
+          and eliminated players keep playing through social quests. React, TypeScript, Node.js.</p>
+        <p><a class="play" href="https://rustin-secret-game-production.up.railway.app/">Play it live &rarr;</a></p>
+      </div>
+
+      <div class="item">
+        <h3><a href="https://github.com/rustinpartow/semantic-house-search">Semantic House Search</a> <span class="tag">open source</span> <span class="upd">updated Sep 2025</span></h3>
+        <p>Home search in plain English (&ldquo;no one living above me, not a fixer-upper, high ceilings&rdquo;).
+          It turns a free-text query into hard filters plus a semantic relevance score, and explains why each
+          listing matches.</p>
+      </div>
+
+      <div class="item">
+        <h3><a href="https://github.com/rustinpartow/noodle_music">Noodle Music</a> <span class="tag">open source</span> <span class="upd">updated Jun 2025</span></h3>
+        <p>A reusable workflow for writing songs with AI accompaniment, from a prompt to a chart to quick audio
+          mock-ups and mastered files.</p>
+      </div>
+
+      <div class="item">
+        <h3><a href="https://github.com/rustinpartow/ableton-mcp-claude-code-setup">Ableton MCP for Claude Code</a> <span class="tag">open source</span> <span class="upd">updated Jul 2026</span></h3>
+        <p>A setup guide for driving Ableton Live from Claude Code through an MCP server on macOS, including a
+          workaround for writing into the Ableton app bundle.</p>
+      </div>
+
+
+      <div class="item">
+        <h3>A software factory of AI agents <span class="tag">private</span> <span class="upd">updated Dec 2026</span></h3>
+        <p>A system of coding agents (Claude, Codex and others) that pick up work from a Linear queue, build,
+          review each other&rsquo;s changes across model families, and merge, with me making decisions from a single
+          inbox. I use it to build Qrunch.</p>
+      </div>
+
+      <div class="item">
+        <h3>Stagehand <span class="tag">private</span> <span class="upd">updated Mar 2026</span></h3>
+        <p>A marketplace where AI agents hand off last-mile tasks to people, especially QA testing and feedback on
+          UX prototypes, the steps agents still can&rsquo;t judge well on their own.</p>
+      </div>
+
+      <div class="item">
+        <h3>Flaker <span class="tag">private</span> <span class="upd">updated Nov 2026</span></h3>
+        <p>A marketplace for matching people on activities and planning them together.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2 id="research">Research &amp; Grad School</h2>
+      <p>
+        I did my Ph.D. in economics at UCLA, working on labor economics, empirical industrial organization and
+        microeconomic theory. My dissertation, <a href="https://escholarship.org/uc/item/42n0h5zm"><em>Matching, Reallocation, and Retention in Labor Markets</em></a> (2020), was
+        advised by Maurizio Mazzocco and Moshe Buchinsky. It asked how skilled professionals like lawyers get matched
+        to firms when employers know more about their workers&rsquo; talent than anyone else does. Before UCLA I earned
+        an M.A. in economics at UT Austin and worked as an economic consultant at Bates White.
+      </p>
+      <p>
+        At UCLA I was a teaching assistant from 2015 to 2019 for introductory and intermediate microeconomics (Econ 1,
+        11 and 101) and statistics for economists (Econ 41), and a mentor in the CC2PhD program from 2018 to 2020.
+      </p>
+      <p>
+        <a href="files/research_rustinpartow.pdf">Research statement [PDF]</a> &middot;
+        <a href="files/teaching_rustinpartow.pdf">Teaching statement [PDF]</a> &middot;
+        <a href="files/CV_rustinpartow.pdf">Academic CV, 2021 [PDF]</a>
+      </p>
+      <h3 style="margin-top:24px"><a href="files/JMP_rustinpartow.pdf">The Inverted Job Ladder in Skilled Professions</a> <span style="font-weight:400;color:var(--muted);font-size:13px;">[PDF]</span></h3>
       <p>
         How do workers initially match with firms, and how do these matches improve over time? A large job ladder
         literature devoted to this question proposes a unanimous surplus-ranking of firms in which poached workers
@@ -179,7 +499,65 @@
         the monopoly price converges to less than 0.63. Thus, collusion is (quite) robust to the number of firms.
         This result applies to a broad class of demand functions and to both Cournot and Bertrand competition.
       </p>
+
+      <h3><a href="https://escholarship.org/uc/item/42n0h5zm">Retention and Adaptive Paysetting in Large Organizations</a> <span style="font-weight:400;color:var(--muted);font-size:14px;">with Moshe Buchinsky and John de Figueiredo</span></h3>
+      <p>
+        Should government wages be marked to market indices, and if so, to occupational or regional ones? Using
+        administrative data on federal employees, we study how pay that tracks local labor markets affects retention.
+        Which pay index a worker&rsquo;s pay followed was largely set by the mix of other federal workers nearby, which
+        gives a natural experiment. We estimate a retention elasticity to pay of around 25%. The paper is the last two chapters of my
+        <a href="https://escholarship.org/uc/item/42n0h5zm">dissertation</a>, which also derive optimal dynamic pay for an employer that wants to keep workers at minimum cost.
+      </p>
+
+      <h3 style="margin-top:24px">Earlier-stage projects</h3>
+      <ul class="b">
+        <li><strong>Social returns to pre-market signals.</strong> My job ladder model predicts that more precise public
+          signals of talent raise both the level and the inequality of earnings. I planned to test this with the
+          introduction of CPA exams for accountants.</li>
+        <li><strong>Collusive wage-setting.</strong> Testing for wage collusion among elite law firms, where survey
+          evidence suggests firms closely track each other&rsquo;s pay.</li>
+        <li><strong>Income-variability penalties in progressive taxes.</strong> Because after-tax income is a concave
+          function of pre-tax income, progressive taxes penalize volatile incomes. Simulations show the penalty is
+          large, especially for US doctors. A companion project uses cross-country crop data to test whether the
+          penalty distorts farmers&rsquo; choice of risky crops.</li>
+      </ul>
     </section>
+    </div>
   </div>
+  <script>
+  (function(){
+    document.documentElement.classList.add('sift');
+    var nav=document.querySelector('.nav'), links=[].slice.call(nav.querySelectorAll('a'));
+    var secs=links.map(function(a){ var h=document.getElementById(a.getAttribute('href').slice(1)); return h&&h.closest('section'); });
+    var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    secs.forEach(function(sec,si){
+      var pg=document.createElement('div'); pg.className='pager';
+      var prev=links[si-1], next=links[si+1];
+      pg.innerHTML=(prev?'<a data-go="'+(si-1)+'">&larr; '+prev.textContent+'</a>':'<span></span>')+(next?'<a data-go="'+(si+1)+'">'+next.textContent+' &rarr;</a>':'<span></span>');
+      sec.appendChild(pg);
+      [].forEach.call(sec.children,function(c,k){ c.style.setProperty('--i',Math.min(k,8)); });
+    });
+    var cur=-1;
+    function toTabs(smooth){ var top=nav.getBoundingClientRect().top+window.scrollY-8;
+      if(Math.abs(window.scrollY-top)>4) window.scrollTo({top:top,behavior:smooth&&!reduce?'smooth':'auto'}); }
+    function show(i,opts){
+      opts=opts||{}; if(i<0||i>=secs.length||i===cur) return;
+      var old=secs[cur], nw=secs[i];
+      links.forEach(function(a,k){ a.classList.toggle('on',k===i); if(k===i) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
+      var t=links[i]; if(t.offsetLeft<nav.scrollLeft||t.offsetLeft+t.offsetWidth>nav.scrollLeft+nav.clientWidth) nav.scrollTo({left:t.offsetLeft-16,behavior:reduce?'auto':'smooth'});
+      cur=i;
+      var swap=function(){ if(old) old.classList.remove('cur','leaving'); nw.classList.add('cur'); if(opts.scroll!==false) toTabs(true); };
+      if(old && !reduce){ old.classList.add('leaving'); old.classList.remove('cur'); setTimeout(swap,140); } else swap();
+      if(opts.hash!==false) history.replaceState(null,'','#'+links[i].getAttribute('href').slice(1));
+    }
+    links.forEach(function(a,i){ a.addEventListener('click',function(e){ e.preventDefault(); show(i); }); });
+    document.addEventListener('click',function(e){ var g=e.target.closest('[data-go]'); if(g){ e.preventDefault(); show(+g.dataset.go); } });
+    document.addEventListener('keydown',function(e){ if(e.target.closest('input,textarea,select,[contenteditable]')||e.metaKey||e.ctrlKey||e.altKey) return;
+      if(e.key==='ArrowRight') show(cur+1); else if(e.key==='ArrowLeft') show(cur-1); });
+    window.addEventListener('hashchange',function(){ var k=links.findIndex(function(a){ return a.getAttribute('href')===location.hash; }); if(k>=0) show(k,{hash:false}); });
+    var start=links.findIndex(function(a){ return a.getAttribute('href')===location.hash; });
+    show(start<0?0:start,{hash:false,scroll:start>=0});
+  })();
+  </script>
 </body>
 </html>
