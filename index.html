@@ -124,16 +124,9 @@
     /* Motion: one easing, three durations; everything respects reduced motion */
     :root { --ease: cubic-bezier(.2,.7,.2,1); --t1: 180ms; --t2: 420ms; --t3: 900ms; }
     a { transition: text-decoration-color var(--t1) var(--ease), color var(--t1) var(--ease); }
-    .hero > div:first-child > * { opacity: 0; transform: translateY(10px); animation: rise var(--t2) var(--ease) forwards; }
-    .hero > div:first-child > *:nth-child(1) { animation-delay: 60ms; }
-    .hero > div:first-child > *:nth-child(2) { animation-delay: 140ms; }
-    .hero > div:first-child > *:nth-child(3) { animation-delay: 220ms; }
-    .hero > div:first-child > *:nth-child(4) { animation-delay: 300ms; }
-    .hero > div:first-child > *:nth-child(5) { animation-delay: 380ms; }
     .photo-wrap { overflow: hidden; border: 1px solid var(--line); }
     @media (max-width: 680px) { .photo-wrap { max-width: 220px; } .nav { overflow-x: auto; white-space: nowrap; } }
-    .photo-wrap .photo { border: 0; opacity: 0; transform: scale(1.06); filter: saturate(.6);
-      animation: develop var(--t3) var(--ease) 200ms forwards; }
+    .photo-wrap .photo { border: 0; }
     @keyframes rise { to { opacity: 1; transform: none; } }
     @keyframes develop { to { opacity: 1; transform: scale(1); filter: none; } }
     .nav { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--bg) 88%, transparent);
@@ -157,8 +150,7 @@
     a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition: none !important; }
-      .hero > div:first-child > *, .photo-wrap .photo, .reveal { opacity: 1 !important; transform: none !important; filter: none !important; }
-      html { scroll-behavior: auto; }
+        html { scroll-behavior: auto; }
     }
     .hero { display: block; }
     .hero::after { content: ""; display: block; clear: both; }
@@ -187,10 +179,42 @@
     .pager a { text-decoration: none; color: var(--ink); cursor: pointer; }
     .pager a:hover { text-decoration: underline; }
     @media (prefers-reduced-motion: reduce) { html.sift section.cur, html.sift section.cur > *, html.sift section.leaving { animation: none; } }
+    /* ---- Layout v3: sidebar + content ---- */
+    .intro { margin-bottom: 30px; padding-bottom: 26px; border-bottom: 1px solid var(--line); }
+    .intro p { font-size: 16.5px; }
+    .shell { animation: pageIn 260ms ease-out both; }
+    @keyframes pageIn { from { opacity: 0; } to { opacity: 1; } }
+    html.sift section.cur.first, html.sift section.cur.first > * { animation: none; }
+    html.sift section { padding-top: 0; }
+    html.sift .panes { min-height: 0; }
+    @media (min-width: 920px) {
+      .shell { max-width: 1120px; display: grid; grid-template-columns: 250px minmax(0,1fr); gap: 56px; padding-top: 40px; }
+      .side { position: sticky; top: 32px; align-self: start; max-height: calc(100vh - 48px); overflow-y: auto; }
+      .side .hero .fl { float: none; width: 132px; margin: 0 0 14px; }
+      .side h1 { font-size: 30px; }
+      .side .subtitle { font-size: 14.5px; margin-bottom: 12px; }
+      .side .links a { display: block; margin: 0 0 3px; }
+      .side .links { font-size: 0; margin-bottom: 18px; }
+      .side .links a { font-size: 12px; }
+      html.sift .side .nav { flex-direction: column; flex-wrap: nowrap; gap: 2px; padding: 14px 0 0; border-top: 1px solid var(--line); border-bottom: 0; }
+      html.sift .side .nav a { border: 0; border-radius: 6px; padding: 5px 12px; font-size: 13.5px; }
+      html.sift .side .nav a:hover { background: color-mix(in srgb, var(--ink) 7%, transparent); }
+      html.sift .side .nav a.on { background: var(--ink); color: var(--bg); }
+      .side .hero { margin: 0; padding: 0; border: 0; }
+      .side .links { margin-bottom: 0; }
+      html.sift .side .nav { margin-top: 18px; }
+      .main { padding-top: 6px; }
+    }
+    @media (max-width: 919px) {
+      html.sift .nav { position: sticky; top: 0; z-index: 5; background: var(--bg); margin: 0 -24px; padding: 10px 24px; }
+      .hero { margin-bottom: 4px; }
+    }
+    @media (prefers-reduced-motion: reduce) { .shell { animation: none; } }
   </style>
 </head>
 <body>
-  <div class="wrap">
+  <div class="wrap shell">
+    <aside class="side">
     <div class="hero">
       <div>
         <div class="photo-wrap fl"><img class="photo" src="images/portrait.jpg" alt="Rustin Partow"></div>
@@ -203,6 +227,18 @@
           <a href="https://www.linkedin.com/in/rustin-partow/">linkedin.com/in/rustin-partow</a> &middot;
           <a href="files/rustin_partow_cv.pdf">CV [PDF]</a>
         </div>
+      </div>
+    </div>
+
+    <nav class="nav" aria-label="Sections">
+      <a href="#now">Now</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#patents">Patents</a><a href="#writing">Writing</a><a href="#projects">Projects</a><a href="#research">Research</a>
+    </nav>
+    </aside>
+    <main class="main">
+
+    <div class="panes">
+    <section>
+      <div class="intro">
         <p>
           Hayek wrote that the knowledge a society runs on exists only as &ldquo;the dispersed bits of incomplete and
           frequently contradictory knowledge which all the separate individuals possess.&rdquo; I don&rsquo;t think that&rsquo;s
@@ -219,14 +255,6 @@
           model and into a profile you own, which any competitor can plug into. And it gives agents enough fidelity to your needs that you can trust them to fully represent you. Agents like that dramatically lower the cost of collaborating between firms, which protects, and may even enhance, the decentralization we enjoy in free societies like the U.S.
         </p>
       </div>
-    </div>
-
-    <nav class="nav" aria-label="Sections">
-      <a href="#now">Now</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#patents">Patents</a><a href="#writing">Writing</a><a href="#projects">Projects</a><a href="#research">Research</a>
-    </nav>
-
-    <div class="panes">
-    <section>
       <h2 id="now">What I&rsquo;m working on</h2>
       <p>
         I&rsquo;m working on recovering individual utility functions through conversational AI, and applying that
@@ -521,6 +549,7 @@
       </ul>
     </section>
     </div>
+    </main>
   </div>
   <script>
   (function(){
@@ -536,7 +565,7 @@
       [].forEach.call(sec.children,function(c,k){ c.style.setProperty('--i',Math.min(k,8)); });
     });
     var cur=-1;
-    function toTabs(smooth){ var top=nav.getBoundingClientRect().top+window.scrollY-8;
+    function toTabs(smooth){ var wide=matchMedia('(min-width: 920px)').matches; var anchor=wide?document.querySelector('.main'):document.querySelector('.panes'); var top=Math.max(0,anchor.getBoundingClientRect().top+window.scrollY-(wide?32:nav.offsetHeight+4)); if(wide&&window.scrollY<=top) return;
       if(Math.abs(window.scrollY-top)>4) window.scrollTo({top:top,behavior:smooth&&!reduce?'smooth':'auto'}); }
     function show(i,opts){
       opts=opts||{}; if(i<0||i>=secs.length||i===cur) return;
@@ -544,7 +573,7 @@
       links.forEach(function(a,k){ a.classList.toggle('on',k===i); if(k===i) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
       var t=links[i]; if(t.offsetLeft<nav.scrollLeft||t.offsetLeft+t.offsetWidth>nav.scrollLeft+nav.clientWidth) nav.scrollTo({left:t.offsetLeft-16,behavior:reduce?'auto':'smooth'});
       cur=i;
-      var swap=function(){ if(old) old.classList.remove('cur','leaving'); nw.classList.add('cur'); if(opts.scroll!==false) toTabs(true); };
+      var swap=function(){ if(old) old.classList.remove('cur','leaving'); secs.forEach(function(x){x.classList.remove('first');}); if(!old) nw.classList.add('first'); nw.classList.add('cur'); if(opts.scroll!==false) toTabs(true); };
       if(old && !reduce){ old.classList.add('leaving'); old.classList.remove('cur'); setTimeout(swap,140); } else swap();
       if(opts.hash!==false) history.replaceState(null,'','#'+links[i].getAttribute('href').slice(1));
     }
